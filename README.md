@@ -27,7 +27,9 @@ This GameMaker library contains several utility functions for handling angles.
 | `angle_midpoint(a, b, [t], [spin])` | Return the midpoint angle between `a` and `b` with the given interpolation factor `t`. |
 | `angle_normalize(v)` | Normalize the given angle in degrees to the [0, 360) range. |
 | `angle_step_towards(a, b, [step], [spin])` | Return the new angle after `a` moves towards `b` for up to the given step size `step`. |
+| `angle_to_sector(angle, [sectors], [baseAngle])` | Return the sector number that the given angle lies in (0 to N-1). Sectors start centered at the base angle and rotate counter-clockwise. |
 | `angle_unlerp(v, a, b, [spin])` | Return the interpolation factor that would give `v` in the angular range from `a` to `b`. |
+| `sector_to_angle(sector, [sectors], [baseAngle])` | Return the central angle for the given sector number (0 to N-1). Sectors start centered at the base angle and rotate counter-clockwise. |
 
 These spin constants can be used to force the spin of functions involving `a`-to-`b` angle ranges to work in a specified direction only.
 
@@ -61,4 +63,20 @@ image_angle = angle_lerp_towards(image_angle, point_direction(x, y, mouse_x, mou
 
 ```gml
 image_angle = angle_midpoint(210, -30, clamp(gas/maxGas, 0, 1), SPIN_CW);
+```
+
+### Converting a facing direction to a 4-directional sprite
+
+```gml
+sprites = [
+    spr_gun_right,
+    spr_gun_up,
+    spr_gun_left,
+    spr_gun_down,
+];
+```
+
+```gml
+var aimDirection = point_direction(x, y, obj_player.x, obj_player.y);
+sprite_index = sprites[angle_to_sector(aimDirection, 4)];
 ```

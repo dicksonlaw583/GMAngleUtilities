@@ -20,6 +20,10 @@ function angle_test_all() {
     angle_test_step_towards();
     angle_test_lerp_towards();
     angle_test_unlerp();
+    
+    // Angle-sector utilities are separate
+    angle_test_to_sector();
+    angle_test_from_sector();
 	/* ^ Tests here ^ */
 	
 	timeB = current_time;
